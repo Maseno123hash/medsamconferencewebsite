@@ -281,6 +281,7 @@ export interface SiteConfig {
   abstractFee: number | null // null = fee to be confirmed by Secretariat
   abstractFeeCurrency: string
   abstractSubmissionDeadline: string | null
+  committeeApplicationDeadline: string | null
   studentStandard: number
   nonStudentStandard: number
   earlyBirdStudent: number
@@ -303,6 +304,7 @@ export const DEFAULT_CONFIG: SiteConfig = {
   abstractFee: null,
   abstractFeeCurrency: 'KES',
   abstractSubmissionDeadline: null,
+  committeeApplicationDeadline: '2026-12-09',
   studentStandard: 50,
   nonStudentStandard: 90,
   earlyBirdStudent: 40,

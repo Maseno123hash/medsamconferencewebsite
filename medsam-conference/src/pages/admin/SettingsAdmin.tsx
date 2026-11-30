@@ -131,6 +131,7 @@ const setEvent = (eventName: 'workshop' | 'conference') =>
         abstractFee: form.abstractFee,
         abstractFeeCurrency: form.abstractFeeCurrency,
         abstractSubmissionDeadline: form.abstractSubmissionDeadline,
+        committeeApplicationDeadline: form.committeeApplicationDeadline,
         studentStandard: Number(form.studentStandard) || 50,
         nonStudentStandard: Number(form.nonStudentStandard) || 90,
         earlyBirdStudent: Number(form.earlyBirdStudent) || 40,
@@ -317,6 +318,27 @@ const setEvent = (eventName: 'workshop' | 'conference') =>
               : f,
           )
         }
+      />
+    </Field>
+  </div>
+</div>
+{/* Organising committee application settings */}
+<div className="card p-6">
+  <h2 className="text-base font-bold text-navy-950">
+    Organising committee applications
+  </h2>
+
+  <p className="mt-1 text-xs text-slate-500">
+    Set the closing date for applications to join the organising committee.
+    This date will be displayed on the public application form.
+  </p>
+
+  <div className="mt-5 grid gap-4 sm:grid-cols-2">
+    <Field label="Application deadline">
+      <Input
+        type="date"
+        value={form.committeeApplicationDeadline ?? ''}
+        onChange={set('committeeApplicationDeadline')}
       />
     </Field>
   </div>

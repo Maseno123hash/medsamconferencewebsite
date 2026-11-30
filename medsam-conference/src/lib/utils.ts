@@ -1,3 +1,4 @@
+import { config } from 'process'
 import type { SiteConfig } from './types'
 import { DEFAULT_CONFIG } from './types'
 
@@ -173,6 +174,10 @@ export function parseConfig(raw: unknown): SiteConfig {
       typeof r.abstractSubmissionDeadline === 'string'
         ? r.abstractSubmissionDeadline
         : base.abstractSubmissionDeadline,
+    committeeApplicationDeadline:
+  typeof r.committeeApplicationDeadline === 'string'
+    ? r.committeeApplicationDeadline
+    : base.committeeApplicationDeadline,
     studentStandard: num(r.studentStandard, base.studentStandard),
     nonStudentStandard: num(r.nonStudentStandard, base.nonStudentStandard),
     earlyBirdStudent: num(r.earlyBirdStudent, base.earlyBirdStudent),
